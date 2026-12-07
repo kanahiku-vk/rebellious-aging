@@ -38,3 +38,6 @@ studio/dist/
 pnpm-lock.yaml
 
 .astro
+
+# Local Sanity exports
+backups/

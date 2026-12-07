@@ -1,7 +1,9 @@
 import { createClient } from '@sanity/client';
 
+import { rebelliousAgingSanityProjectId } from './project';
+
 export const sanityClient = createClient({
-  projectId: import.meta.env.SANITY_PROJECT_ID ?? '',
+  projectId: rebelliousAgingSanityProjectId(import.meta.env.SANITY_PROJECT_ID),
   dataset: import.meta.env.SANITY_DATASET ?? 'production',
   apiVersion: '2024-01-01',
   // useCdn: true → serves reads from Sanity's global CDN cache (~1-2 min TTL).

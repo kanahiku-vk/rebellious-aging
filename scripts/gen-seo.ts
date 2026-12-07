@@ -12,6 +12,7 @@ import { createClient } from '@sanity/client';
 
 import { getSchemaPaths } from '../src/config/schema';
 import { siteOrigin } from '../src/config/site';
+import { rebelliousAgingSanityProjectId } from './lib/sanity-project';
 
 const origin = siteOrigin();
 const staticPaths = getSchemaPaths();
@@ -24,7 +25,7 @@ const entries: Entry[] = staticPaths.map((path) => ({ path }));
 
 if (process.env.SANITY_PROJECT_ID) {
   const client = createClient({
-    projectId: process.env.SANITY_PROJECT_ID,
+    projectId: rebelliousAgingSanityProjectId(process.env.SANITY_PROJECT_ID),
     dataset: process.env.SANITY_DATASET ?? 'production',
     apiVersion: '2024-01-01',
     useCdn: true,

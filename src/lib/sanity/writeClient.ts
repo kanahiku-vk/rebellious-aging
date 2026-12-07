@@ -1,7 +1,9 @@
 import { createClient } from '@sanity/client';
 
+import { rebelliousAgingSanityProjectId } from './project';
+
 export const sanityWriteClient = createClient({
-  projectId: import.meta.env.SANITY_PROJECT_ID ?? '',
+  projectId: rebelliousAgingSanityProjectId(import.meta.env.SANITY_PROJECT_ID),
   dataset: import.meta.env.SANITY_DATASET ?? 'production',
   apiVersion: '2024-01-01',
   useCdn: false,

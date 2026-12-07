@@ -205,6 +205,11 @@ Copy `.env.example` → `.env`. Set the same keys on Vercel (Production + Previe
 | `PUBLIC_TURNSTILE_SITE_KEY` | Yes | Dummy `1x00000000000000000000AA` is fine locally |
 | `PUBLIC_SITE_SLUG` | Yes | Must match D1 `sites.slug` and `site.formSlug` |
 | `SITE_URL` | Yes | Canonical URL, no trailing slash |
+| `AWS_ACCESS_KEY_ID` | Backup only | IAM key allowed to write `rebellious-aging/*` in the shared bucket |
+| `AWS_SECRET_ACCESS_KEY` | Backup only | Pair of the key above |
+| `S3_BUCKET` | Backup only | The ONE shared backup bucket |
+| `S3_REGION` | Backup only | Default `us-east-1` |
+| `S3_SITE` | Backup only | Must be `rebellious-aging` (anything else is refused) |
 | `GOOGLE_PLACES_API_KEY` | Optional | Empty skips Google reviews |
 | `GOOGLE_PLACE_ID` | Optional | |
 | `GOOGLE_REVIEWS_URL` | Optional | “View all” link |
@@ -215,6 +220,8 @@ Copy `.env.example` → `.env`. Set the same keys on Vercel (Production + Previe
 **Never put `RESEND_API_KEY` or any Turnstile secret on Vercel.** Those belong on the shared Worker.
 
 `studio/.env`: `SANITY_STUDIO_PROJECT_ID`, `SANITY_STUDIO_DATASET`, `SANITY_STUDIO_HOSTNAME`.
+
+**Sanity backup.** This repo is locked to Sanity project `stu1c5ff`; a different `SANITY_PROJECT_ID` or `SANITY_STUDIO_PROJECT_ID` fails the build on purpose. `.github/workflows/sanity-backup.yml` exports weekly (Sundays 02:00 UTC) to `s3://<S3_BUCKET>/rebellious-aging/YYYY-MM-DD/`. Add `SANITY_PROJECT_ID`, `SANITY_API_TOKEN`, `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `S3_BUCKET` (optional `SANITY_DATASET`, `S3_REGION`) as GitHub repo secrets; without them the job skips green. Retention (4 weekly + 6 monthly) is an S3 lifecycle rule. The workflow does not prune.
 
 GTM and Search Console are **not** env vars — they go in `src/config/site.ts`.
 
