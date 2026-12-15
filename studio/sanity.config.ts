@@ -5,6 +5,8 @@ import { visionTool } from '@sanity/vision';
 import { rebelliousAgingSanityProjectId } from './lib/project';
 import { schemaTypes } from './schemas';
 import { structure } from './structure';
+import { withMassicSchema } from '@massic/sections/sanity';
+import { massicPublishingPlugin } from '@massic/sections/sanity/publishing';
 
 export default defineConfig({
   name: 'agency-site',
@@ -14,9 +16,9 @@ export default defineConfig({
   projectId: rebelliousAgingSanityProjectId(process.env.SANITY_STUDIO_PROJECT_ID),
   dataset: process.env.SANITY_STUDIO_DATASET ?? 'production',
 
-  plugins: [structureTool({ structure }), visionTool()],
+  plugins: [structureTool({ structure }), visionTool(), massicPublishingPlugin()],
 
   schema: {
-    types: schemaTypes,
+    types: withMassicSchema(schemaTypes, { publishing: true }),
   },
 });

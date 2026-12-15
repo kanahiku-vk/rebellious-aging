@@ -26,11 +26,13 @@
     "fix:prettier": "prettier -w .",
     "studio": "cd studio && npm run dev",
     "seed:directory": "node --env-file=.env scripts/seed-directory.mjs",
-    "forms:dev": "npm run dev --prefix services/forms"
+    "forms:dev": "npm run dev --prefix services/forms",
+    "check:massic": "massic doctor"
   },
   "dependencies": {
     "@astrojs/rss": "^4.0.19",
     "@astrojs/vercel": "^11.0.9",
+    "@massic/sections": "0.9.0",
     "@sanity/client": "^8.4.0",
     "@sanity/image-url": "^2.1.1",
     "astro": "^7.2.0",

@@ -178,6 +178,7 @@ export const structure = (S: StructureBuilder) => {
             .title('Leads')
             .defaultOrdering([{ field: 'submittedAt', direction: 'desc' }])
         ),
+      S.documentTypeListItem('sitePage').title('Massic pages'),
     ]);
 };
 

@@ -12,6 +12,8 @@
  * Those live in `src/config/site.ts`, `src/config/contact.ts`, and siblings.
  */
 
+import { massicBrandVariables } from './brand-v3';
+
 export const brand = {
   fonts: {
     heading: {
@@ -410,8 +412,12 @@ function darkVars(b: Brand): string {
 /** Full stylesheet injected by CustomStyles.astro. */
 export function brandStylesheet(b: Brand = brand): string {
   const accent = rgb(b.colors.accent, 0.3);
+  const massicVars = Object.entries(massicBrandVariables(b))
+    .map(([name, value]) => `${name}: ${value};`)
+    .join('\n  ');
   return `:root {
   ${rootVars(b)}
+  ${massicVars}
 
   ::selection {
     background-color: ${accent};

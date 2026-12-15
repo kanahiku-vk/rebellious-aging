@@ -1,0 +1,21 @@
+name: Massic updates
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  statuses: read
+
+jobs:
+  massic:
+    uses: kanahiku-vk/massic-sections/.github/workflows/massic-consumer.yml@main
+    with:
+      studio: studio
+      site-url: ${{ vars.MASSIC_SITE_URL }}
+      studio-host: ${{ vars.SANITY_STUDIO_HOSTNAME }}
+    secrets:
+      studio-token: ${{ secrets.SANITY_AUTH_TOKEN }}
