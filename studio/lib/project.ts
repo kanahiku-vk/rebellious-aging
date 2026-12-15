@@ -2,7 +2,7 @@
  * Keep in sync with src/lib/sanity/project.ts.
  * Studio cannot import from the Astro app, so the lock lives in both places.
  */
-export const REBELLIOUS_AGING_SANITY_PROJECT_ID = 'stu1c5ff';
+export const REBELLIOUS_AGING_SANITY_PROJECT_ID = '3n69pru0';
 
 export function rebelliousAgingSanityProjectId(fromEnv: string | undefined): string {
   const projectId = fromEnv?.trim() ?? '';

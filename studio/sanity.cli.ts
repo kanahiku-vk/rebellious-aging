@@ -7,5 +7,5 @@ export default defineCliConfig({
     projectId: rebelliousAgingSanityProjectId(process.env.SANITY_STUDIO_PROJECT_ID),
     dataset: process.env.SANITY_STUDIO_DATASET ?? 'production',
   },
-  studioHost: process.env.SANITY_STUDIO_HOSTNAME ?? 'rebellious-aging',
+  studioHost: process.env.SANITY_STUDIO_HOSTNAME ?? 'rebellious-aging-massic-test',
 });
