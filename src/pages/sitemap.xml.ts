@@ -13,24 +13,9 @@ function escapeXml(value: string) {
     .replace(/'/g, '&apos;');
 }
 
-const emptySitemap = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-</urlset>
-`;
-
 export const GET: APIRoute = async ({ request }) => {
-  if (!isIndexableHost(request.headers.get('host'))) {
-    return new Response(emptySitemap, {
-      status: 200,
-      headers: {
-        'Content-Type': 'application/xml; charset=utf-8',
-        'Cache-Control': 'public, max-age=0, must-revalidate',
-        'X-Robots-Tag': 'noindex, nofollow',
-      },
-    });
-  }
-
-  const origin = canonicalSiteOrigin();
+  const isIndexable = isIndexableHost(request.headers.get('host'));
+  const origin = isIndexable ? canonicalSiteOrigin() : new URL(request.url).origin;
   const entries = await getSitemapEntries();
   const urls = entries
     .map(({ path, lastmod }) => {
@@ -49,7 +34,8 @@ ${urls}
     status: 200,
     headers: {
       'Content-Type': 'application/xml; charset=utf-8',
-      'Cache-Control': 'public, max-age=0, must-revalidate',
+      'Cache-Control': 'private, no-store',
+      ...(!isIndexable ? { 'X-Robots-Tag': 'noindex, nofollow' } : {}),
     },
   });
 };
