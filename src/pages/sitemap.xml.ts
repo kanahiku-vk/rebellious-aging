@@ -2,7 +2,7 @@ export const prerender = false;
 
 import type { APIRoute } from 'astro';
 import { getSitemapEntries } from '~/lib/content';
-import { canonicalSiteOrigin, isIndexableHost } from '~/lib/indexing';
+import { isIndexableHost, sitemapOriginForHost } from '~/lib/indexing';
 
 function escapeXml(value: string) {
   return value
@@ -19,7 +19,9 @@ const emptySitemap = `<?xml version="1.0" encoding="UTF-8"?>
 `;
 
 export const GET: APIRoute = async ({ request }) => {
-  if (!isIndexableHost(request.headers.get('host'))) {
+  const host = request.headers.get('host');
+  const origin = sitemapOriginForHost(host);
+  if (!origin) {
     return new Response(emptySitemap, {
       status: 200,
       headers: {
@@ -30,7 +32,6 @@ export const GET: APIRoute = async ({ request }) => {
     });
   }
 
-  const origin = canonicalSiteOrigin();
   const entries = await getSitemapEntries();
   const urls = entries
     .map(({ path, lastmod }) => {
@@ -50,6 +51,7 @@ ${urls}
     headers: {
       'Content-Type': 'application/xml; charset=utf-8',
       'Cache-Control': 'public, max-age=0, must-revalidate',
+      ...(!isIndexableHost(host) ? { 'X-Robots-Tag': 'noindex, nofollow' } : {}),
     },
   });
 };

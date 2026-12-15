@@ -59,11 +59,18 @@ export function isIndexableHost(hostHeader: string | null | undefined): boolean 
   return indexableHosts().has(hostname);
 }
 
-/** Plain-text robots.txt. Preview hosts are disallowed; the public domain is allowed. */
+/** Allow sitemap discovery on the sandbox host while keeping it non-indexable. */
+export function sitemapOriginForHost(host: string | null): string | null {
+  const sandboxHost = 'rebellious-aging-massic-test.vercel.app';
+  if (host?.toLowerCase() === sandboxHost) return `https://${sandboxHost}`;
+  return isIndexableHost(host) ? canonicalSiteOrigin() : null;
+}
+
 export function robotsTxtBody(hostHeader: string | null | undefined): string {
-  if (!isIndexableHost(hostHeader)) {
+  const origin = sitemapOriginForHost(hostHeader ?? null);
+  if (!origin) {
     return 'User-agent: *\nDisallow: /\n';
   }
 
-  return ['User-agent: *', 'Allow: /', '', `Sitemap: ${canonicalSiteOrigin()}/sitemap.xml`, ''].join('\n');
+  return ['User-agent: *', 'Allow: /', '', `Sitemap: ${origin}/sitemap.xml`, ''].join('\n');
 }
