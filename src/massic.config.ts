@@ -11,5 +11,13 @@ export default defineMassicConfig({
     dataset: env.SANITY_DATASET || 'production',
     token: env.SANITY_API_TOKEN || undefined,
   },
-  render: { formFallback: { label: 'Contact us', href: '/contact/' } },
+  render: {
+    widgetResolvers: {
+      location_map: () => {
+        const googleMapsEmbedKey = env.PUBLIC_GOOGLE_MAPS_EMBED_KEY?.trim();
+        return googleMapsEmbedKey ? { googleMapsEmbedKey } : undefined;
+      },
+    },
+    formFallback: { label: 'Contact us', href: '/contact/' },
+  },
 });
